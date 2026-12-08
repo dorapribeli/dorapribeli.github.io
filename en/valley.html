@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Süti-banner + Google Analytics (csak hozzájárulás után): assets/cookie.js -->
+<script src="../assets/cookie.js?v=3" defer></script>
+<meta name="description" content="Interactive: the loss landscape of a Kuramoto model fitted to resting-state fMRI before and during psilocybin, and why its valley hides the drug effect.">
+<link rel="canonical" href="https://dorapribeli.github.io/en/valley.html">
+<link rel="alternate" hreflang="en" href="https://dorapribeli.github.io/en/valley.html">
+<link rel="alternate" hreflang="hu" href="https://dorapribeli.github.io/hu/valley.html">
+<link rel="alternate" hreflang="x-default" href="https://dorapribeli.github.io/en/valley.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dóra Pribeli">
+<meta property="og:title" content="The valley – what my Kuramoto model saw in real brains – Dóra Pribeli">
+<meta property="og:description" content="Interactive: the loss landscape of a Kuramoto model fitted to resting-state fMRI before and during psilocybin, and why its valley hides the drug effect.">
+<meta property="og:url" content="https://dorapribeli.github.io/en/valley.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:image" content="https://dorapribeli.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The valley – what my Kuramoto model saw in real brains – Dóra Pribeli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/connectome.css?v=2">
+<link rel="stylesheet" href="../assets/chapters.css?v=1">
+</head>
+<body>
+<canvas id="gl" aria-label="Rotatable loss landscape of the Kuramoto model"></canvas>
+
+<div class="hud tl">
+  <div class="toprow">
+    <a class="back" href="index.html">← Dóra Pribeli</a>
+    <a class="back" href="connectome.html" data-i18n="prev"></a>
+    <a class="back" href="psilocybin-timescales.html">The full write-up</a>
+    <nav class="lang" aria-label="Language / Nyelv"><a href="../en/valley.html" hreflang="en" aria-current="page">EN</a><a href="../hu/valley.html" hreflang="hu">HU</a></nav>
+  </div>
+  <div class="eyebrow" data-i18n="eyebrow"></div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lede" data-i18n="lede"></p>
+  <div class="panel story" aria-live="polite">
+    <div class="sh"><span class="count" id="sCount"></span><span class="dots" id="sDots"></span></div>
+    <div class="txt" id="sTxt"></div>
+    <div class="nav"><button class="btn" id="sPrev">‹ <span data-i18n="back">Back</span></button><button class="btn" id="bLimits" data-i18n="limits">ℹ︎ Limits</button><button class="btn go" id="sNext"><span data-i18n="next">Next</span> ›</button></div>
+  </div>
+</div>
+
+<div class="hud tr">
+  <div class="panel seg" role="group" aria-label="Session">
+    <button data-s="0" aria-pressed="true"><span data-i18n="m0"></span> <kbd>1</kbd></button>
+    <button data-s="1" aria-pressed="false"><span data-i18n="m1"></span> <kbd>2</kbd></button>
+    <button data-s="2" aria-pressed="false"><span data-i18n="m2"></span> <kbd>3</kbd></button>
+  </div>
+  <div class="panel ctrl">
+    <label for="spIn" data-i18n="spL"></label><input id="spIn" type="range" min="2" max="30" step="1" value="10"><output id="spOut">10×</output>
+  </div>
+  <div class="btns">
+    <button class="btn" id="bDrop"><span data-i18n="drop"></span><kbd>B</kbd></button>
+    <button class="btn" id="bPause"><span id="pauseTxt" data-i18n="pause"></span><kbd>Space</kbd></button>
+    <button class="btn" id="bFull"><span data-i18n="full"></span><kbd>F</kbd></button>
+  </div>
+</div>
+
+<div class="hud bl panel">
+  <div class="probes">
+    <div class="probe" data-k="0"><span class="lab">A</span><canvas id="mA" aria-label="Live Kuramoto simulation at point A"></canvas>
+      <span class="liveR"><small data-i18n="liveR"></small><span id="RA">–</span></span>
+      <dl class="stats"><dt>K · D</dt><dd><span id="kA"></span> · <span id="dA"></span></dd><dt data-i18n="gridR"></dt><dd id="gRA"></dd><dt data-i18n="gridM"></dt><dd id="gMA"></dd><dd hidden id="rA"></dd><dd hidden id="lA"></dd></dl></div>
+    <div class="probe" data-k="1"><span class="lab">B</span><canvas id="mB" aria-label="Live Kuramoto simulation at point B"></canvas>
+      <span class="liveR"><small data-i18n="liveR"></small><span id="RB">–</span></span>
+      <dl class="stats"><dt>K · D</dt><dd><span id="kB"></span> · <span id="dB"></span></dd><dt data-i18n="gridR"></dt><dd id="gRB"></dd><dt data-i18n="gridM"></dt><dd id="gMB"></dd><dd hidden id="rB"></dd><dd hidden id="lB"></dd></dl></div>
+  </div>
+  <canvas id="rspark" aria-label="Order parameter R(t) of A and B"></canvas>
+  <div class="note" id="hint"></div>
+</div>
+
+<div class="hud br panel">
+  <div class="ph"><span data-i18n="dataH"></span></div>
+  <div class="kv">
+    <span class="h"></span><span class="h w" data-i18n="colB"></span><span class="h p" data-i18n="colP"></span>
+    <span class="m" data-i18n="rR"></span><span id="vR0" class="w"></span><span id="vR1" class="p"></span>
+    <span class="m" data-i18n="rM"></span><span id="vM0" class="w"></span><span id="vM1" class="p"></span>
+    <span class="m" data-i18n="rBest"></span><span id="vB0" class="w"></span><span id="vB1" class="p"></span>
+    <span class="m" data-i18n="rRatio"></span><span id="vL0" class="w"></span><span id="vL1" class="p"></span>
+  </div>
+  <div class="ph" style="margin-top:12px"><span data-i18n="floorH"></span></div>
+  <canvas id="floorChart" class="chart" style="height:140px" aria-label="Mismatch along the valley floor"></canvas>
+  <p class="note" data-i18n="note"></p>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+<div class="panel sheet" id="sheet" hidden role="dialog" aria-labelledby="limH"><button class="btn x" aria-label="Close">✕</button><h2 id="limH" data-i18n="limH">What this does not show</h2><div id="limBody"></div></div>
+
+<script src="../assets/glow3d.js?v=1"></script>
+<script src="../assets/valley-data.js?v=1"></script>
+<script src="../assets/valley.js?v=1"></script>
+</body>
+</html>

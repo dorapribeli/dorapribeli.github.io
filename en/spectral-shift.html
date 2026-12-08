@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Süti-banner + Google Analytics (csak hozzájárulás után): assets/cookie.js -->
+<script src="../assets/cookie.js?v=3" defer></script>
+<meta name="description" content="Interactive: under psilocybin the slow fluctuations of brain signals weaken while the fast ones stay. Weaker or faster? Measured spectra from 58 people in four conditions.">
+<link rel="canonical" href="https://dorapribeli.github.io/en/spectral-shift.html">
+<link rel="alternate" hreflang="en" href="https://dorapribeli.github.io/en/spectral-shift.html">
+<link rel="alternate" hreflang="hu" href="https://dorapribeli.github.io/hu/spectral-shift.html">
+<link rel="alternate" hreflang="x-default" href="https://dorapribeli.github.io/en/spectral-shift.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dóra Pribeli">
+<meta property="og:title" content="The shift – what psilocybin does to the fMRI signal – Dóra Pribeli">
+<meta property="og:description" content="Interactive: under psilocybin the slow fluctuations of brain signals weaken while the fast ones stay. Weaker or faster? Measured spectra from 58 people in four conditions.">
+<meta property="og:url" content="https://dorapribeli.github.io/en/spectral-shift.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:image" content="https://dorapribeli.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The shift – what psilocybin does to the fMRI signal – Dóra Pribeli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/connectome.css?v=2">
+<link rel="stylesheet" href="../assets/chapters.css?v=1">
+</head>
+<body>
+<canvas id="gl" aria-label="Two rotatable brains: signal tempo before and during psilocybin"></canvas>
+
+<div class="hud tl">
+  <div class="toprow">
+    <a class="back" href="index.html">← Dóra Pribeli</a>
+    <a class="back" href="motion.html" data-i18n="prev"></a>
+    <a class="back" href="psilocybin-timescales.html">The full write-up</a>
+    <nav class="lang" aria-label="Language / Nyelv"><a href="../en/spectral-shift.html" hreflang="en" aria-current="page">EN</a><a href="../hu/spectral-shift.html" hreflang="hu">HU</a></nav>
+  </div>
+  <div class="eyebrow" data-i18n="eyebrow"></div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lede" data-i18n="lede"></p>
+  <div class="panel story" aria-live="polite">
+    <div class="sh"><span class="count" id="sCount"></span><span class="dots" id="sDots"></span></div>
+    <div class="txt" id="sTxt"></div>
+    <div class="nav"><button class="btn" id="sPrev">‹ <span data-i18n="back">Back</span></button><button class="btn" id="bLimits" data-i18n="limits">ℹ︎ Limits</button><button class="btn go" id="sNext"><span data-i18n="next">Next</span> ›</button></div>
+  </div>
+</div>
+
+<div class="hud tr">
+  <div class="panel seg small" id="ctxSeg" role="group" aria-label="Condition">
+    <button data-c="rest" aria-pressed="true"><span data-i18n-ctx="rest">Rest</span> <kbd>1</kbd></button>
+    <button data-c="meditation" aria-pressed="false"><span data-i18n-ctx="meditation">Meditation</span> <kbd>2</kbd></button>
+    <button data-c="music" aria-pressed="false"><span data-i18n-ctx="music">Music</span> <kbd>3</kbd></button>
+    <button data-c="movie" aria-pressed="false"><span data-i18n-ctx="movie">Movie</span> <kbd>4</kbd></button>
+  </div>
+  <div class="panel ctrl">
+    <label for="spIn" data-i18n="spL"></label><input id="spIn" type="range" min="1" max="15" step="1" value="5"><output id="spOut">5×</output>
+  </div>
+  <div class="btns">
+    <button class="btn" id="bPause"><span id="pauseTxt" data-i18n="pause"></span><kbd>Space</kbd></button>
+    <button class="btn" id="bFull"><span data-i18n="full"></span><kbd>F</kbd></button>
+  </div>
+</div>
+
+<div class="hud bl panel">
+  <div class="pblock" id="pTrace"><div class="ph"><span data-i18n="traceH"></span><span><b style="color:var(--wake)" data-i18n="before"></b> · <b style="color:var(--psy)" data-i18n="during"></b></span></div>
+    <canvas id="trace" aria-label="Signal of one region before and during"></canvas></div>
+  <div class="pblock" id="pBars"><div class="ph"><span data-i18n="barsH"></span></div>
+    <canvas id="bars" aria-label="Strength of slow and fast fluctuations before and during"></canvas>
+    <div class="sub"><span id="people"></span><span id="tau"></span></div></div>
+</div>
+
+<div class="hud br panel" id="pGame">
+  <div class="ph"><span data-i18n="gameH"></span><button class="btn" id="gReset" style="padding:2px 8px">↺</button></div>
+  <canvas id="spec" class="chart" aria-label="Spectrum before and during, with your curve"></canvas>
+  <div class="gctrl">
+    <label for="qIn" data-i18n="qL"></label><input id="qIn" type="range" min="1" max="3" step="0.01" value="1"><output id="qOut"></output>
+    <label for="fIn" data-i18n="fL"></label><input id="fIn" type="range" min="1" max="2.5" step="0.01" value="1"><output id="fOut"></output>
+  </div>
+  <div class="ph" style="margin:8px 0 3px"><span data-i18n="mis"></span><b id="misVal"></b></div><div class="meter"><i id="misBar"></i></div>
+  <div class="note" id="bestTxt"></div>
+</div>
+
+<div class="splitlab" style="left:var(--sl0,40%);color:var(--wake)" data-i18n="splitB"></div>
+<div class="splitlab" style="left:var(--sl1,76%);color:var(--psy)" data-i18n="splitP"></div>
+<div class="panel sheet" id="sheet" hidden role="dialog" aria-labelledby="limH"><button class="btn x" aria-label="Close">✕</button><h2 id="limH" data-i18n="limH">What this does not show</h2><div id="limBody"></div></div>
+
+<script src="../assets/glow3d.js?v=1"></script>
+<script src="../assets/spectral-data.js?v=1"></script>
+<script src="../assets/spectral.js?v=1"></script>
+</body>
+</html>

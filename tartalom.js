@@ -46,6 +46,23 @@ var PROJECTS = [
     ]
   },
 
+  {
+    link: "valley.html",
+    tag: "fMRI · psilocybin · PsiConnect",
+    title: {
+      en: "What does fMRI see of psilocybin?",
+      hu: "Mit lát az fMRI a pszilocibinből?"
+    },
+    text: {
+      en: "The phase-wave model meets real data: open fMRI of 58 people before and during psilocybin. Five interactive chapters on what the models missed, what was head motion, and what held up – brain signals fluctuate faster.",
+      hu: "A fázishullám-modell valódi adatokkal: 58 ember nyílt fMRI-je pszilocibin előtt és alatt. Öt interaktív fejezet arról, mit nem láttak a modellek, mi volt fejmozgás, és mi állta ki a próbát: az agyi jelek gyorsabban ingadoznak."
+    },
+    links: [
+      { href: "valley.html",                text: { en: "Explore the interactive chapters →", hu: "Az interaktív fejezetek →" } },
+      { href: "psilocybin-timescales.html", text: { en: "Read the write-up →",                hu: "A projekt leírása →" } }
+    ]
+  },
+
 ];
 
 
@@ -55,6 +72,15 @@ var PROJECTS = [
    a cikket, majd adj hozzá ide egy blokkot. A link csak a fájlnév (a nyelvi mappán belül marad).
 */
 var POSTS = [
+
+  {
+    link: "psilocybin-timescales.html",
+    date: "2026",
+    title: {
+      en: "What does fMRI see of psilocybin?",
+      hu: "Mit lát az fMRI a pszilocibinből?"
+    }
+  },
 
   {
     link: "cikk-konnektom.html",

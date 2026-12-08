@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Süti-banner + Google Analytics (csak hozzájárulás után): assets/cookie.js -->
+<script src="../assets/cookie.js?v=3" defer></script>
+<meta name="description" content="Interactive: a network model fitted to fMRI of 58 people locates the psilocybin speed-up of brain signals in a slow 'bucket' outside the network, where blood flow also sits.">
+<link rel="canonical" href="https://dorapribeli.github.io/en/leaky-bucket.html">
+<link rel="alternate" hreflang="en" href="https://dorapribeli.github.io/en/leaky-bucket.html">
+<link rel="alternate" hreflang="hu" href="https://dorapribeli.github.io/hu/leaky-bucket.html">
+<link rel="alternate" hreflang="x-default" href="https://dorapribeli.github.io/en/leaky-bucket.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dóra Pribeli">
+<meta property="og:title" content="The leaky bucket – where psilocybin changes the brain's time scale – Dóra Pribeli">
+<meta property="og:description" content="Interactive: a network model fitted to fMRI of 58 people locates the psilocybin speed-up of brain signals in a slow 'bucket' outside the network, where blood flow also sits.">
+<meta property="og:url" content="https://dorapribeli.github.io/en/leaky-bucket.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:image" content="https://dorapribeli.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The leaky bucket – where psilocybin changes the brain's time scale – Dóra Pribeli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/connectome.css?v=2">
+<link rel="stylesheet" href="../assets/chapters.css?v=1">
+</head>
+<body>
+<canvas id="gl" aria-label="Two columns: brain network, bucket and water level, before and during psilocybin" style="cursor:default"></canvas>
+
+<div class="hud tl">
+  <div class="toprow">
+    <a class="back" href="index.html">← Dóra Pribeli</a>
+    <a class="back" href="closed-form.html" data-i18n="prev"></a>
+    <a class="back" href="psilocybin-timescales.html">The full write-up</a>
+    <nav class="lang" aria-label="Language / Nyelv"><a href="../en/leaky-bucket.html" hreflang="en" aria-current="page">EN</a><a href="../hu/leaky-bucket.html" hreflang="hu">HU</a></nav>
+  </div>
+  <div class="eyebrow" data-i18n="eyebrow"></div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lede" data-i18n="lede"></p>
+  <div class="panel story" aria-live="polite">
+    <div class="sh"><span class="count" id="sCount"></span><span class="dots" id="sDots"></span></div>
+    <div class="txt" id="sTxt"></div>
+    <div class="nav"><button class="btn" id="sPrev">‹ <span data-i18n="back">Back</span></button><button class="btn" id="bLimits" data-i18n="limits">ℹ︎ Limits</button><button class="btn go" id="sNext"><span data-i18n="next">Next</span> ›</button></div>
+  </div>
+</div>
+
+<div class="hud tr">
+  <div class="panel" id="ctrlBox" style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
+    <div class="seg small" id="explSeg" role="group" aria-label="Explanation" style="justify-content:center">
+      <button data-e="1" aria-pressed="false"><span data-i18n="e1"></span> <kbd>1</kbd></button>
+      <button data-e="0" aria-pressed="true"><span data-i18n="e0"></span> <kbd>2</kbd></button>
+    </div>
+    <div class="note" id="eSub" style="margin:0;text-align:center"></div>
+    <div class="ctrl">
+      <label for="cIn" data-i18n="cL"></label><input id="cIn" type="range" min="1" max="2.5" step="0.01" value="1.28"><output id="cOut"></output>
+      <label for="spIn" data-i18n="spL"></label><input id="spIn" type="range" min="1" max="20" step="1" value="6"><output id="spOut">6×</output>
+    </div>
+  </div>
+  <div class="btns">
+    <button class="btn" id="bPause"><span id="pauseTxt" data-i18n="pause"></span><kbd>Space</kbd></button>
+    <button class="btn" id="bReset"><span data-i18n="reset"></span><kbd>R</kbd></button>
+    <button class="btn" id="bFull"><span data-i18n="full"></span><kbd>F</kbd></button>
+  </div>
+</div>
+
+<div class="hud br panel" id="pBars">
+  <div class="ph"><span data-i18n="barsH"></span><button class="btn" id="bDet" style="padding:2px 8px"></button></div>
+  <canvas id="bars" aria-label="Slow and fast fluctuations: data and your choice"></canvas>
+  <div class="legend3"><span style="color:var(--wake)">■ <span data-i18n="dB"></span></span><span style="color:var(--psy)">■ <span data-i18n="dP"></span></span><span style="color:#ffd36b">■ <span data-i18n="mY"></span></span></div>
+  <div class="ph" style="margin:8px 0 3px"><span data-i18n="mis"></span><b id="misVal"></b></div><div class="meter"><i id="misBar"></i></div>
+  <div id="detBox" hidden>
+    <div class="ph" style="margin-top:12px"><span class="tabs" id="specTabs"><button data-t="0" aria-pressed="true" data-i18n="tabS"></button><button data-t="1" aria-pressed="false" data-i18n="tabC"></button></span></div>
+    <div class="tabs" id="ctxTabs" hidden style="margin-bottom:6px"></div>
+    <canvas id="spec" class="chart" aria-label="Spectrum and model comparison"></canvas>
+    <p class="note" id="cvNote" hidden></p>
+  </div>
+</div>
+<div class="panel sheet" id="sheet" hidden role="dialog" aria-labelledby="limH"><button class="btn x" aria-label="Close">✕</button><h2 id="limH" data-i18n="limH">What this does not show</h2><div id="limBody"></div></div>
+
+<script src="../assets/glow3d.js?v=1"></script>
+<script src="../assets/bucket-data.js?v=1"></script>
+<script src="../assets/bucket.js?v=1"></script>
+</body>
+</html>

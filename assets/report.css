@@ -1,0 +1,38 @@
+/* Written report pages (en/ and hu/ psilocybin-timescales.html). Loaded after the site's style.css.
+   Chart colours were checked against the dark surface (baseline / psilocybin pair: CVD dE 19.5, normal 24.4). */
+:root{--c-base:#1b9fbd;--c-psi:#c98500}
+.article.report{max-width:800px}
+.article .lead{font-size:20px;line-height:1.6;color:var(--ink)}
+.article .tldr{background:rgba(2,6,14,.6);border:1px solid var(--line);border-radius:16px;padding:18px 24px;margin:26px 0 8px}
+.article .tldr h2{font-size:24px;margin:0 0 8px}
+.article .tldr li{font-size:16.5px;line-height:1.6;margin-bottom:6px}
+.article figure.chart{margin:26px 0 8px}
+.article figure.chart.wide svg{width:100%}
+.article .charts figure.chart{margin:0}
+.article figcaption.cap{font-size:13.5px;line-height:1.5;color:var(--mute);margin:8px 2px 26px}
+.article figcaption.cap b{color:var(--ink);font-weight:500}
+.chart .ct{font:500 13px var(--f-ui);fill:var(--ink)}
+.chart .cl{font:11px var(--f-mono);fill:var(--mute)}
+.chart .cg{stroke:var(--line);stroke-width:1}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:baseline;margin:0 4px 0 2px}
+.key.b{background:var(--c-base)}.key.p{background:var(--c-psi)}
+/* collapsible technical sections */
+details.tech{margin:18px 0 30px;border:1px solid var(--line);border-radius:16px;background:rgba(2,6,14,.55)}
+details.tech>summary{cursor:pointer;list-style:none;padding:14px 20px;font:500 14px var(--f-mono);letter-spacing:.04em;color:var(--wake);display:flex;align-items:center;gap:10px}
+details.tech>summary::-webkit-details-marker{display:none}
+details.tech>summary::before{content:"▸";transition:transform .2s;display:inline-block}
+details.tech[open]>summary::before{transform:rotate(90deg)}
+details.tech>summary:hover{color:var(--ink)}
+details.tech>summary:focus-visible{outline:2px solid var(--wake);outline-offset:2px;border-radius:12px}
+details.tech .in{padding:4px 22px 18px}
+details.tech .in p,details.tech .in li{font-size:16px;line-height:1.65}
+details.tech .in h4{font:500 15px var(--f-ui);color:var(--ink);margin:18px 0 6px}
+details.tech .table-wrap td,details.tech .table-wrap th{font-size:13.5px}
+.article .verdict{display:inline-block;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:middle}
+.article .verdict.ok{color:var(--c-psi);border-color:var(--c-psi)}
+.article .eq{font-size:16px}
+.article code{font:14px var(--f-mono);background:rgba(255,255,255,.05);padding:1px 5px;border-radius:5px}
+.article .toc{font-size:15px;color:var(--mute);margin:0 0 30px;padding-left:20px}
+.article .toc li{font-size:15px;line-height:1.7}
+.article .toc a{text-decoration:none}
+@media (max-width:640px){.article .lead{font-size:18px}.article p,.article li{font-size:17px}}
