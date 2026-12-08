@@ -275,3 +275,12 @@ footer a:hover{text-decoration:underline}
 .chart-legend span span{color:var(--ink)}
 .refs{font-size:14px;color:var(--mute);line-height:1.6}
 .refs li{font-size:14px;margin-bottom:6px}
+
+/* Kiemelt projektkártyák váltakozva: a második kártyán a kép jobbra kerül (cikcakk) */
+@media (min-width:761px){#project-list .feature:nth-child(even) .thumb{order:2}}
+
+/* Hero: örvénylő fényrészecskék (a 7-es prototípus). A vászon nagyobb a helyénél,
+   a szélein puhán elhalványul, így nincs látható kör. */
+.orb.vortex{cursor:default}
+.orb.vortex #vortex{position:absolute;left:-38%;top:-38%;width:176%;height:176%;display:block;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
